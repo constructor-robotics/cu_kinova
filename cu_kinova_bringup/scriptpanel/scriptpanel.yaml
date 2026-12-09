@@ -19,12 +19,12 @@ scripts:
       tooltip: roslaunch main components
       terminal: true
       group: A-ZZZA-setup_robot
-    - label: Space Mouse Teleop
-      script: spacemice_teleop.sh
+    - label: Lift from Table
+      script: initial_lift.sh
       tooltip: |
-        Launch Spacemice drivers.
-      terminal: true
-      group: A-ZZZA-setup_robot
+        Raise arms slight from table surface.
+        Avoids unwanted collisions during planning.
+      group: A-ZZZAA-setup_robot
     - label: Open Left
       script: open_left_gripper.sh
       group: A-ZZZB-Grippers
