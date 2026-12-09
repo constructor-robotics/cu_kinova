@@ -5,13 +5,13 @@
             <param name="path" value="/dev/spacemouse_explorer"/>
             <param name="frame_id" value="spacemouse_left"/>
         </node>
-	<node name="static_tf" pkg="tf2_ros" type="static_transform_publisher" args="-0.6 0.3 0.0 0 0 0 1 table_top spacemouse_left"/>
+	<node name="static_tf" pkg="tf2_ros" type="static_transform_publisher" args="0.1 0.3 -0.015 0 0 0 1 operator_table_top spacemouse_left"/>
     </group>
     <group ns="right/spacemouse">
         <node pkg="spacenav_ros" type="spacenav_node" name="spacenav">
             <param name="path" value="/dev/spacemouse_compact"/>
             <param name="frame_id" value="spacemouse_right"/>
         </node>
-        <node name="static_tf" pkg="tf2_ros" type="static_transform_publisher" args="-0.6 -0.3 0.0 0 0 0 1 table_top spacemouse_right"/>
+        <node name="static_tf" pkg="tf2_ros" type="static_transform_publisher" args="0.1 -0.3 -0.015 0 0 0 1 operator_table_top spacemouse_right"/>
     </group>
 </launch>
