@@ -37,6 +37,17 @@ scripts:
     - label: Grasp Right
       script: close_right_gripper.sh
       group: A-ZZZB-Grippers
+    - label: Enable Spacemouse Override
+      script: teleop_enable.sh
+      tooltip: |
+        Enable Teleoperation through Twists
+        from the spacemouse drivers.
+      group: B-00-teleop
+    - label: Disable Spacemouse Override
+      script: teleop_disable.sh
+      tooltip: |
+        Disable sending Twists from the spacemouse drivers.
+      group: B-00-teleop
     - label: Move to zero state
       script: move_to_zero.sh
       tooltip: |
