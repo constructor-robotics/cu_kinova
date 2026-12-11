@@ -32,7 +32,16 @@
     <include if="$(arg rviz)" file="$(dirname)/rviz.launch" />
 
     <!-- monitor model collisions and lift arms up from table surface -->
-    <node name="initial_collision_recovery" pkg="cu_kinova_table_motions" type="initial_lift" />
+    <node name="initial_collision_recovery" pkg="cu_kinova_support" type="initial_lift" />
+
+    <node ns="left" name="fault_visualizer" pkg="cu_kinova_support" type="visualize_faults">
+        <param name="prefix" value="left" />
+        <remap from="fault_markers" to="/arms/fault_markers" />
+    </node>
+    <node ns="right" name="fault_visualizer_right" pkg="cu_kinova_support" type="visualize_faults">
+        <param name="prefix" value="right" />
+        <remap from="fault_markers" to="/arms/fault_markers" />
+    </node>
 
     <!-- start space mice teleoperation (initially disabled) -->
     <include file="$(find cu_kinova_explorer)/launch/bimanual_teleop.launch" />

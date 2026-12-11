@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+
+import rospy
+from visualization_msgs.msg import Marker, MarkerArray
+from kortex_driver.msg import BaseCyclic_Feedback
+
+faults = {"fault": False}
+
+class FaultVisualizer:
+    def __init__(self, prefix):
+        self.prefix = prefix
+        self.publisher = rospy.Publisher(
+            "fault_markers",
+            Marker,
+            queue_size=1,
+            latch=True
+        )
+        self.fault = False
+
+        self.subscriber = rospy.Subscriber(
+            "base_feedback",
+            BaseCyclic_Feedback,
+            self.feedback_callback
+        )
+
+    def feedback_callback(self, msg):
+        base = msg.base
+
+        fault = (
+            base.fault_bank_a != 0 or
+            base.fault_bank_b != 0
+        )
+
+        if fault != self.fault:
+            self.fault = fault
+            faults["fault"] = fault
+            self.publish_error_status_marker()
+
+    def publish_error_status_marker(self):
+        marker = Marker()
+        marker.header.frame_id = f"{self.prefix}_base_link"
+        marker.header.stamp = rospy.Time(0)
+
+        marker.ns = f"{f'{self.prefix}_' if self.prefix else ''}robot_fault"
+        marker.id = 0
+
+        if not faults["fault"]:
+            marker.action = Marker.DELETE
+            self.publisher.publish(marker)
+            return
+
+        marker.type = Marker.TEXT_VIEW_FACING
+        marker.action = Marker.ADD
+
+        marker.pose.position.x = 0.2
+        marker.pose.position.y = 0.0
+        marker.pose.position.z = 0.5
+        marker.pose.orientation.w = 1.0
+
+        marker.scale.z = 0.055
+        marker.text = self.prefix.upper() + " ARM DISABLED"
+
+        marker.color.r = 1.0
+        marker.color.g = 0.1
+        marker.color.b = 0.1
+        marker.color.a = 1.0
+
+        self.publisher.publish(marker)
+
+def main():
+    rospy.init_node("fault_visualizer")
+    prefix = rospy.get_param("~prefix", "")
+
+    visualizer = FaultVisualizer(prefix)
+
+    rospy.spin()
+
+if __name__ == "__main__":
+    main()
